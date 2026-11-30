@@ -119,7 +119,8 @@ window.DATA = {
       { when: "Sep 2021 — Jul 2024", where: "Politecnico di Milano", role: "B.Sc. Computer Science Engineering" }
     ],
     awards: [
-      "1st place — [Reply Student Clash](https://studentclash.reply.com/) hackathon @ Politecnico di Milano, with [PreCooked](https://github.com/Keevin16/StudentClash-PreCooked).",
+      "1st place — [MARE Masterclass 2026](https://mare.health/masterclass-2026/) hackathon on data science for healthcare, with [Second Look](https://drive.google.com/drive/folders/1kDKRJuiP3P0vxP_T-e43d8dwm6-td8Vg?usp=sharing).",
+      "1st place — [Reply Student Clash](https://studentclash.reply.com/) hackathon @ Politecnico di Milano on multi-agent systems, with [PreCooked](https://github.com/Keevin16/StudentClash-PreCooked).",
       "Kaggle — Top 5% (F1 0.447), breast-cancer WSI sub-typing with pathology foundation models, ~200 teams.",
       "Kaggle — Top 20% (F1 0.92), multivariate time-series pain-level classification, ~200 teams.",
       "7th place / 70+ teams — Politecnico di Milano Recommender Systems 2025 Challenge."
