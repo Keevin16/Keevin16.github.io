@@ -22,6 +22,12 @@ window.DATA = {
     items: [
       {
         year: 2026,
+        name: "Poli AI — RAG Assistant for the PoliMi Website",
+        url: "https://poli-ai-frontend.vercel.app/",
+        description: "Proof of concept for Politecnico di Milano's Orientation Office: an assistant that answers prospective students' questions with cited sources. I built the whole backend: a crawler over 322 official pages and PDFs (admissions, all degree programmes, Erasmus & mobility) indexed as 5.5k chunks, hybrid retrieval (pgvector + full-text, RRF) with LLM reranking, and a FastAPI streaming API. On a 38-question golden set the right source is retrieved 97% of the time."
+      },
+      {
+        year: 2026,
         name: "Autonomous Root Cause Analysis Agent",
         url: "https://github.com/martinimarcello00/SRE-agent",
         status: "ongoing",
