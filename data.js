@@ -22,12 +22,6 @@ window.DATA = {
     items: [
       {
         year: 2026,
-        name: "Poli AI — RAG Assistant for the PoliMi Website",
-        url: "https://poli-ai-frontend.vercel.app/",
-        description: "Proof of concept for Politecnico di Milano's Orientation Office: an assistant that answers prospective students' questions with cited sources. I built the whole backend: a crawler over 322 official pages and PDFs (admissions, all degree programmes, Erasmus & mobility) indexed as 5.5k chunks, hybrid retrieval (pgvector + full-text, RRF) with LLM reranking, and a FastAPI streaming API. On a 38-question golden set the right source is retrieved 97% of the time."
-      },
-      {
-        year: 2026,
         name: "Autonomous Root Cause Analysis Agent",
         url: "https://github.com/martinimarcello00/SRE-agent",
         status: "ongoing",
@@ -36,10 +30,11 @@ window.DATA = {
       },
       {
         year: 2026,
-        name: "VINCI — AI Assistant for PoliMi Students",
-        url: "https://github.com/GDG-polimi/vinci-scraper",
-        status: "ongoing",
-        description: "Co-leading the GDG PoliMi team building VINCI, a RAG assistant over public Politecnico information. I work on its data pipeline: an async crawler (sitemap seeding, robots.txt, per-host rate limits) that extracts pages and linked PDFs"
+        name: "Poli AI — RAG Assistant for the PoliMi Website",
+        url: "https://poli-ai-frontend.vercel.app/",
+        image: "assets/projects/poli-ai.webp",
+        imageAlt: "Poli AI pipeline: 322 official pages and PDFs crawled into 5.5k chunks in pgvector; a student question goes through hybrid vector and full-text retrieval, LLM rerank and a cited, streamed answer",
+        description: "Proof of concept for Politecnico di Milano's Orientation Office: an assistant that answers prospective students' questions with cited sources. I built the whole backend: a crawler over 322 official pages and PDFs (admissions, all degree programmes, Erasmus & mobility) indexed as 5.5k chunks, hybrid retrieval (pgvector + full-text, RRF) with LLM reranking, and a FastAPI streaming API."
       },
       {
         year: 2026,
