@@ -1,4 +1,4 @@
-:root{color-scheme:light;--paper:#fcfcfa;--ink:#363d38;--muted:#848980;--link:#396b59;--rule:#e3e6df;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+:root{color-scheme:light;--paper:#f1efe9;--ink:#363d38;--muted:#767b72;--link:#396b59;--rule:#dcd9d0;--gold:#8a5f1c;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--paper);color:var(--ink);font:13px/1.9 var(--mono);-webkit-font-smoothing:antialiased}
@@ -23,15 +23,77 @@ h1{font:600 15px/1.6 var(--mono);margin:0 0 25px}
 .portrait{float:right;display:block;margin:3px 0 14px 24px;width:108px;height:auto!important;aspect-ratio:3/4;object-fit:cover;object-position:center}
 .email{padding-top:17px;margin:25px 0 0}
 
+/* projects break out of the 780px column to use the page width */
+#projects{width:min(1240px,100vw - 48px);margin-left:calc(50% - min(620px,50vw - 24px))}
+/* area colours: timeline bars + legend */
+:root{--area-agents:#396b59;--area-ml:#456a8f;--area-software:#a3593a;--area-systems:#7a5b8a}
+.area-agents{--c:var(--area-agents)}
+.area-ml{--c:var(--area-ml)}
+.area-software{--c:var(--area-software)}
+.area-systems{--c:var(--area-systems)}
+.bar.mixed{background:linear-gradient(var(--c),var(--c2))}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;margin:-8px 0 36px;padding:0;font-size:11px;color:var(--muted)}
+.legend li::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:2px;background:var(--c);vertical-align:0}
+.timeline-year{display:grid;grid-template-columns:150px minmax(0,1fr);column-gap:40px}
+.timeline-year:not(:last-child) .project-list{padding-bottom:32px}
+/* left rail: stretches over the whole year (sections touch, so the line is continuous); a month = 1/12 */
+.year-rail{position:relative;z-index:2;min-height:264px;--month:calc(100% / 12)}
+.axis{position:absolute;inset:0 60px 0 0;border-right:1px solid var(--rule)}
+/* year boundary: dot on the line at the top of each year */
+.axis::before{content:"";position:absolute;right:-5px;top:-4px;width:9px;height:9px;border-radius:50%;background:var(--paper);border:1px solid var(--muted);z-index:1}
+.year-rail h2{position:sticky;top:28px;font:600 15px/1.6 var(--mono);margin:-6px 0 0;width:max-content}
+.tick{position:absolute;right:8px;top:calc((11 - var(--m)) * var(--month));height:var(--month);display:flex;align-items:center;font-size:10px;color:#b0b5ad}
+.tick::after{content:"";position:absolute;right:-12px;top:50%;width:6px;border-top:1px solid var(--rule)}
+.tick.quarter{color:var(--muted)}
+.tick.quarter::after{width:9px;right:-12px;border-color:#c8cdc4}
+.bar{position:absolute;left:calc(100% + 6px + var(--lane) * 10px);top:calc((11 - var(--to)) * var(--month) + 2px);height:calc((var(--to) - var(--from) + 1) * var(--month) - 4px);width:6px;padding:0;border:0;border-radius:3px;background:var(--c);opacity:.8;cursor:pointer;transition:opacity .15s,width .15s}
+.bar.goes-up{top:calc((11 - var(--to)) * var(--month));height:calc((var(--to) - var(--from) + 1) * var(--month) - 2px);border-top-left-radius:0;border-top-right-radius:0}
+.bar.goes-down{height:calc((var(--to) - var(--from) + 1) * var(--month) - 2px);border-bottom-left-radius:0;border-bottom-right-radius:0}
+.bar.goes-up.goes-down{height:calc((var(--to) - var(--from) + 1) * var(--month))}
+/* hackathon: one dot on its month (higher specificity so mobile bar widths don't apply) */
+.axis .bar.is-hackathon{width:11px;height:11px;margin-left:-3px;top:calc((11.5 - var(--to)) * var(--month) - 5.5px);border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px var(--paper);opacity:.9;transition:transform .15s}
+.axis .bar.is-hackathon.hl{transform:scale(1.3);opacity:1}
+.legend .legend-hackathon::before{background:var(--gold);border-radius:50%}
+.bar.hl,.bar:focus-visible{opacity:1;width:8px}
+.bar:focus-visible{outline:2px solid var(--c);outline-offset:2px}
 .project-list{list-style:none;margin:0;padding:0}
-.project-list li{margin-bottom:25px}
-.project-list li:last-child{margin-bottom:0}
-.project-list p{font-size:12px;color:var(--muted);margin:3px 0 0}
+.project-list li{position:relative;isolation:isolate;padding:40px 0;scroll-margin-top:28px}
+.project-list li:first-child{padding-top:4px}
+.project-list li + li{border-top:1px solid var(--rule)}
+.project-list p{font-size:12px;color:var(--muted);margin:8px 0 0}
+/* click on a bar → soft wash over the project, then fade */
+.project-list li::before{content:"";position:absolute;z-index:-1;inset:12px -18px;border-radius:8px;background:#dde7da;opacity:0;pointer-events:none}
+.project-list li:first-child::before{top:-14px}
+.project-list li.is-hackathon::before{background:#ebe0c8}
+.project-list li.flash::before{animation:flash 1.8s ease-out}
+@keyframes flash{0%,45%{opacity:1}100%{opacity:0}}
+/* project title: larger, bold, ink colour; underline on hover */
+.project-title{font-size:15px;line-height:1.5;font-weight:600;letter-spacing:-.2px}
+.project-title > a,.project-title > strong{color:var(--ink);font-weight:600;text-decoration:none}
+.project-title > a:hover,.project-list li.hl .project-title > a{color:var(--link);text-decoration:underline;text-decoration-color:#b3c7ba}
+.project-title .secondary-links,.project-title .status{font-weight:400;letter-spacing:0}
 .status{display:inline-block;margin-left:4px;padding:0 6px;font-size:10px;line-height:1.7;color:var(--link);border:1px solid #b3c7ba;border-radius:3px;vertical-align:1px}
-.project-image{margin:12px 0 0}
-.project-image a{display:block}
-.project-image img{display:block;width:auto;max-width:100%;max-height:340px;height:auto;margin:0 auto 0 0;padding:10px;background:#fff;border:1px solid var(--rule);border-radius:4px;transition:border-color .15s}
-.project-image a:hover img{border-color:#b3c7ba}
+.project-image{margin:20px 0 0;max-width:min(720px,calc(380px * var(--ratio,1.9)))}
+/* image is a button that opens the lightbox; thin frame so the picture carries the weight */
+.zoom{position:relative;display:block;width:100%;padding:4px;margin:0;background:#fff;border:1px solid var(--rule);border-radius:6px;box-shadow:0 1px 3px rgba(54,61,56,.05);cursor:zoom-in;transition:transform .2s,box-shadow .2s,border-color .2s}
+.zoom img{display:block;width:100%;height:auto;border-radius:3px}
+.zoom::after{content:"⤢";position:absolute;right:12px;bottom:12px;width:28px;height:28px;border-radius:50%;font:15px/28px var(--mono);text-align:center;color:var(--ink);background:rgba(255,255,255,.92);border:1px solid var(--rule);opacity:0;transition:opacity .2s}
+.zoom:hover{transform:translateY(-2px);border-color:#c8cdc4;box-shadow:0 8px 24px rgba(54,61,56,.10)}
+.zoom:hover::after,.zoom:focus-visible::after{opacity:1}
+.zoom:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+.lightbox{max-width:96vw;max-height:96vh;padding:0;border:0;background:transparent;overflow:visible}
+.lightbox::backdrop{background:rgba(24,28,25,.86)}
+.lightbox img{display:block;max-width:94vw;max-height:86vh;width:auto;height:auto;margin:0 auto;padding:6px;background:#fff;border-radius:6px}
+.lightbox p{max-width:80ch;margin:12px auto 0;font-size:11px;line-height:1.6;color:#d9ddd6;text-align:center}
+.lightbox-close{position:fixed;top:16px;right:20px;width:36px;height:36px;border:0;border-radius:50%;font:20px/36px var(--mono);color:#fff;background:rgba(255,255,255,.12);cursor:pointer}
+.lightbox-close:hover{background:rgba(255,255,255,.22)}
+/* hackathon: gold trophy with placement beside the title */
+.hack-row{display:flex;gap:14px;align-items:center}
+.trophy{flex:none;display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--gold)}
+.trophy svg{display:block;width:26px;height:26px}
+.trophy span{font-size:9px;font-weight:700;letter-spacing:.8px;line-height:1}
+.hack-event{font-size:11px;color:var(--muted);margin-top:1px}
+.hack-event strong{color:var(--gold);font-weight:600}
 .secondary-links{font-size:11px;color:var(--muted);padding-left:6px}
 .secondary-links a{color:var(--muted)}
 
@@ -53,5 +115,6 @@ footer a{color:var(--muted);text-decoration-color:#c6ccc2}
 .skip-link{position:fixed;top:6px;left:10px;padding:8px;background:var(--paper);transform:translateY(-150%)}
 .skip-link:focus{transform:none}
 
+@media(max-width:900px){.timeline-year{grid-template-columns:34px minmax(0,1fr);column-gap:16px}.year-rail{min-height:192px}.axis{right:20px}.tick{font-size:0}.tick::after{right:-5px;width:4px}.tick.quarter::after{right:-5px;width:4px}.year-rail h2{top:20px;font-size:11px;writing-mode:vertical-rl;transform:rotate(180deg);margin-top:8px}.bar{left:calc(100% + 3px + var(--lane) * 6px);width:4px}.bar.hl{width:5px}.legend{margin-bottom:28px}}
 @media(max-width:700px){.page{margin:42px auto;padding:0 27px}main{margin-top:41px}.bio p{margin-right:125px}.portrait{width:93px;height:106px}.bio p:last-child{margin-right:0;clear:both}footer{margin-top:44px}}
-@media(max-width:460px){body{font-size:12px;line-height:1.95}.page{margin:33px auto;padding:0 23px}.wordmark{font-size:17px}nav{gap:11px;column-gap:9px;font-size:11px}main{margin-top:37px}.portrait{width:80px;height:92px;margin-left:19px}.bio p{margin-right:0}.bio p:first-of-type{margin-right:101px;min-height:97px}.bio p:nth-of-type(2){clear:both}.bio p:last-child{margin-top:17px}.email{font-size:11px}footer{gap:14px;font-size:10px}.experience-list li{grid-template-columns:1fr;gap:1px}.experience-list p{font-size:10px}.experience-section h2{font-size:12px}.project-list p{font-size:11px}}
+@media(max-width:460px){.project-title{font-size:13px}body{font-size:12px;line-height:1.95}.page{margin:33px auto;padding:0 23px}.wordmark{font-size:17px}nav{gap:11px;column-gap:9px;font-size:11px}main{margin-top:37px}.portrait{width:80px;height:92px;margin-left:19px}.bio p{margin-right:0}.bio p:first-of-type{margin-right:101px;min-height:97px}.bio p:nth-of-type(2){clear:both}.bio p:last-child{margin-top:17px}.email{font-size:11px}footer{gap:14px;font-size:10px}.experience-list li{grid-template-columns:1fr;gap:1px}.experience-list p{font-size:10px}.experience-section h2{font-size:12px}.project-list p{font-size:11px}}
