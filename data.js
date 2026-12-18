@@ -50,11 +50,12 @@ window.DATA = {
       {
         start: "2026-06",
         area: ["agents", "ml"],
-        name: "Autonomous Root Cause Analysis Agent",
+        name: "Orcrist: Unsupervised Fault Detection and Localization as Evidence for a Multi-Agent LLM Root Cause Analysis System on Kubernetes Microservices",
         url: "https://github.com/martinimarcello00/SRE-agent",
         status: "ongoing",
         mcp: "https://github.com/martinimarcello00/k8s-observability-mcp",
-        description: "A multi-agent LLM system (LangGraph + MCP) that detects and localize incidents in Kubernetes clusters. Ongoing research at NECSTLab, paired with a custom Kubernetes-observability MCP server."
+        dataset: "https://huggingface.co/datasets/Keeevin16/AIOpsLab-app-collection-Hotel-Social",
+        description: "My M.Sc. thesis at NECSTLab. When a microservice fails, an LLM agent looking for the cause starts blind, with dozens of services and thousands of time series to check. Orcrist, the detector at the core of the thesis, is a conditional VAE that learns from metrics and traces how each service behaves when healthy, then says whether something is wrong and where to look first. It runs live behind a custom MCP tool, and is designed to provide evidence to a multi-agent LLM system for root cause analysis."
       },
       {
         start: "2026-12", end: "2026-12",
@@ -156,35 +157,44 @@ window.DATA = {
     ]
   },
 
+  // second timeline of the Projects page ("Education and Experience")
   experience: {
+    // start / end / area drive the bar, "when" is the text shown, "details" the sentence below the role
+    areas: {
+      education: "Education",
+      research: "Research",
+      teaching: "Teaching",
+      community: "Community"
+    },
     work: [
-      { when: "Jun 2026 — present", where: "NECSTLab", url: "https://necst.it/", role: "Graduate Student Researcher — RCA for K8s clusters" },
-      { when: "Sep 2025 — present", where: "Google Developer Group PoliMi", url: "https://gdg.community.dev/gdg-on-campus-polytechnic-university-of-milan/", role: "Lead — GDG AI Hackathon (10+ countries)" },
-      { when: "Sep 2025 — Dec 2026", where: "Teaching Assistant @ Politecnico di Milano", role: "Informatica A (current); previously Informatica B, Algoritmi e Principi dell'Informatica" }
+      { start: "2026-06", area: "research", when: "Jun 2026 — present", where: "NECSTLab", url: "https://necst.it/", role: "Graduate Student Researcher — RCA for K8s clusters",
+        details: "I build multi-agent LLM systems for autonomous incident response in Kubernetes, and a deep-learning anomaly detector for Prometheus metrics that the agents access through a custom MCP tool." },
+      { start: "2025-09", area: "community", when: "Sep 2025 — present", where: "Google Developer Group PoliMi", url: "https://gdg.community.dev/gdg-on-campus-polytechnic-university-of-milan/", role: "Lead · Co-organizer of the GDG AI Hackathon (10+ countries)",
+        details: "I co-organized the [GDG AI Hackathon](https://gdgaihack.com/), which has drawn 600+ applications from across Europe and raised around €50,000 in sponsorships." },
+      { start: "2025-09", end: "2026-12", area: "teaching", when: "Sep 2025 — Dec 2026", where: "Teaching Assistant @ Politecnico di Milano", role: "Informatica A, Informatica B, Algoritmi e Principi dell'Informatica",
+        details: "For Informatica A and B I was a support tutor in the weekly labs on C and MATLAB, with over 100 students per class. For Algoritmi e Principi dell'Informatica I was a project tutor, helping students with algorithm design and theoretical computer science." }
     ],
     education: [
-      { when: "Sep 2024 — Apr 2027", where: "Politecnico di Milano", role: "M.Sc. Computer Science & Engineering — Data Science & Software Engineering" },
-      { when: "Sep 2021 — Jul 2024", where: "Politecnico di Milano", role: "B.Sc. Computer Science Engineering" }
-    ],
-    awards: [
-      "Kaggle — Top 5% (F1 0.447), breast-cancer WSI sub-typing with pathology foundation models, ~200 teams.",
-      "Kaggle — Top 20% (F1 0.92), multivariate time-series pain-level classification, ~200 teams.",
-      "7th place / 70+ teams — Politecnico di Milano Recommender Systems 2025 Challenge."
-    ],
-    languages: [
-      "Italian (native)",
-      "English (fluent, English-taught M.Sc.)"
+      { start: "2024-09", end: "2027-04", area: "education", when: "Sep 2024 — Apr 2027", where: "Politecnico di Milano", role: "M.Sc. Computer Science & Engineering — Data Science & Software Engineering",
+        details: "Main courses: Artificial Neural Networks & Deep Learning, Machine Learning, Recommender Systems, Data Mining, Software Engineering II, Design & Implementation of Mobile Applications. Thesis: Orcrist: Unsupervised Fault Detection and Localization as Evidence for a Multi-Agent LLM Root Cause Analysis System on Kubernetes Microservices." },
+      { start: "2021-09", end: "2024-07", area: "education", when: "Sep 2021 — Jul 2024", where: "Politecnico di Milano", role: "B.Sc. Computer Science Engineering",
+        details: "Main courses: Data Structures & Algorithms, Probability & Statistics, Software Engineering (Java), Linear Algebra." },
+      { start: "2016-09", end: "2021-07", area: "education", when: "Sep 2016 — Jul 2021", where: "Liceo Scientifico Galileo Galilei, Spadafora", role: "High School Diploma — Applied Sciences",
+        details: "Five-year scientific high school." }
     ]
   },
 
   skills: {
+    // first four groups mirror projects.areas
     groups: [
-      { name: "Languages", items: "Python · Java · C / C++ · Dart · TypeScript · MATLAB · VHDL · SQL" },
-      { name: "ML & Data", items: "PyTorch · TensorFlow / Keras · scikit-learn · Optuna · CatBoost · XGBoost · pandas · NumPy" },
-      { name: "LLM & Agents", items: "LangChain · LangGraph · Model Context Protocol (MCP)" },
-      { name: "Mobile & Full-stack", items: "Flutter · Firebase · Cloud Functions · Stripe API" },
-      { name: "Infra & Tools", items: "Git · Docker · Kubernetes · Prometheus" },
-      { name: "Databases", items: "MySQL · MongoDB · Neo4j · Redis" }
+      { name: "AI agents & LLM", items: "LangGraph · LangChain · Model Context Protocol (MCP) · Multi-agent systems · RAG (hybrid retrieval, LLM reranking) · Whisper" },
+      { name: "ML & Data Science", items: "PyTorch · TensorFlow / Keras · scikit-learn · XGBoost · CatBoost · Optuna · pandas · NumPy" },
+      { name: "Software & Full-stack", items: "FastAPI · Flutter · Firebase · Cloud Functions · Stripe API · JavaFX" },
+      { name: "Systems & IoT", items: "ESP32 / Arduino · MQTT · CoAP · Node-RED · Wireshark" },
+      { name: "Programming", items: "Python · Java · C / C++ · Dart · TypeScript · SQL · Cython · MATLAB · VHDL" },
+      { name: "Infra & Tools", items: "Kubernetes · Docker · Prometheus · Chaos Mesh · Git" },
+      { name: "Databases", items: "PostgreSQL / pgvector · MySQL · MongoDB · Neo4j · Redis" },
+      { name: "Languages", items: "Italian (native) · English (fluent, English-taught M.Sc.)" }
     ]
   }
 };

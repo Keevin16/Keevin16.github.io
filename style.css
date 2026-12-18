@@ -3,7 +3,7 @@
 [hidden]{display:none!important}
 body{margin:0;background:var(--paper);color:var(--ink);font:13px/1.9 var(--mono);-webkit-font-smoothing:antialiased}
 ::selection{background:#dce8db;color:var(--ink)}
-.page{max-width:780px;margin:68px auto;padding:0 24px}
+.page{max-width:1288px;margin:68px auto;padding:0 24px}
 a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:#b3c7ba}
 a:hover{text-decoration-color:var(--link);color:#214f3e}
 a:focus-visible{outline:2px solid var(--link);outline-offset:4px}
@@ -23,14 +23,36 @@ h1{font:600 15px/1.6 var(--mono);margin:0 0 25px}
 .portrait{float:right;display:block;margin:3px 0 14px 24px;width:108px;height:auto!important;aspect-ratio:3/4;object-fit:cover;object-position:center}
 .email{padding-top:17px;margin:25px 0 0}
 
-/* projects break out of the 780px column to use the page width */
-#projects{width:min(1240px,100vw - 48px);margin-left:calc(50% - min(620px,50vw - 24px))}
+/* everything starts on the same left line; projects use the full width, text pages keep a readable measure */
+.view:not(#projects){max-width:732px}
+/* opening /#projects directly: the browser's jump to the section must not hide the header */
+.view{scroll-margin-top:100vh}
+/* Projects / Education and Experience switch, set as the page heading */
+.switch{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.switch span{color:#bdc3ba;font-weight:400}
+.switch button{padding:0;border:0;background:none;font:inherit;color:var(--muted);cursor:pointer;text-underline-offset:6px}
+.switch button:hover{color:var(--link)}
+.switch button[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--link)}
+.switch button:focus-visible{outline:2px solid var(--link);outline-offset:4px}
+/* clickable page edges, as wide as the free margin; narrow screens use the heading switch */
+.edge{position:fixed;z-index:3;top:0;bottom:0;width:clamp(24px,calc((100vw - 1240px)/2 - 20px),96px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:0;border:0;background:transparent;color:var(--muted);font:11px/1 var(--mono);cursor:pointer;transition:background .2s,color .2s}
+.edge-left{left:0}
+.edge-right{right:0}
+.edge-label{writing-mode:vertical-rl}
+.edge-left .edge-label{transform:rotate(180deg)}
+.edge:hover,.edge:focus-visible{background:#e6e3da;color:var(--link)}
+.edge:focus-visible{outline:2px solid var(--link);outline-offset:-4px}
+@media(max-width:900px){.edge{display:none}}
 /* area colours: timeline bars + legend */
 :root{--area-agents:#396b59;--area-ml:#456a8f;--area-software:#a3593a;--area-systems:#7a5b8a}
 .area-agents{--c:var(--area-agents)}
 .area-ml{--c:var(--area-ml)}
 .area-software{--c:var(--area-software)}
 .area-systems{--c:var(--area-systems)}
+.area-education{--c:var(--area-agents)}
+.area-research{--c:var(--area-ml)}
+.area-teaching{--c:var(--area-software)}
+.area-community{--c:var(--area-systems)}
 .bar.mixed{background:linear-gradient(var(--c),var(--c2))}
 .legend{display:flex;flex-wrap:wrap;gap:6px 22px;list-style:none;margin:-8px 0 36px;padding:0;font-size:11px;color:var(--muted)}
 .legend li::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:2px;background:var(--c);vertical-align:0}
@@ -38,6 +60,8 @@ h1{font:600 15px/1.6 var(--mono);margin:0 0 25px}
 .timeline-year:not(:last-child) .project-list{padding-bottom:32px}
 /* left rail: stretches over the whole year (sections touch, so the line is continuous); a month = 1/12 */
 .year-rail{position:relative;z-index:2;min-height:264px;--month:calc(100% / 12)}
+.empty .year-rail{min-height:120px}
+.empty .tick:not(.quarter){font-size:0}
 .axis{position:absolute;inset:0 60px 0 0;border-right:1px solid var(--rule)}
 /* year boundary: dot on the line at the top of each year */
 .axis::before{content:"";position:absolute;right:-5px;top:-4px;width:9px;height:9px;border-radius:50%;background:var(--paper);border:1px solid var(--muted);z-index:1}
@@ -46,7 +70,7 @@ h1{font:600 15px/1.6 var(--mono);margin:0 0 25px}
 .tick::after{content:"";position:absolute;right:-12px;top:50%;width:6px;border-top:1px solid var(--rule)}
 .tick.quarter{color:var(--muted)}
 .tick.quarter::after{width:9px;right:-12px;border-color:#c8cdc4}
-.bar{position:absolute;left:calc(100% + 6px + var(--lane) * 10px);top:calc((11 - var(--to)) * var(--month) + 2px);height:calc((var(--to) - var(--from) + 1) * var(--month) - 4px);width:6px;padding:0;border:0;border-radius:3px;background:var(--c);opacity:.8;cursor:pointer;transition:opacity .15s,width .15s}
+.bar{position:absolute;left:calc(100% + 6px + var(--lane) * 10px);top:calc((11 - var(--to)) * var(--month) + 2px);height:calc((var(--to) - var(--from) + 1) * var(--month) - 4px);width:6px;padding:0;border:0;border-radius:3px;background:var(--c);opacity:.8;cursor:pointer;transition:opacity .15s,width .15s,transform .15s}
 .bar.goes-up{top:calc((11 - var(--to)) * var(--month));height:calc((var(--to) - var(--from) + 1) * var(--month) - 2px);border-top-left-radius:0;border-top-right-radius:0}
 .bar.goes-down{height:calc((var(--to) - var(--from) + 1) * var(--month) - 2px);border-bottom-left-radius:0;border-bottom-right-radius:0}
 .bar.goes-up.goes-down{height:calc((var(--to) - var(--from) + 1) * var(--month))}
@@ -54,7 +78,8 @@ h1{font:600 15px/1.6 var(--mono);margin:0 0 25px}
 .axis .bar.is-hackathon{width:11px;height:11px;margin-left:-3px;top:calc((11.5 - var(--to)) * var(--month) - 5.5px);border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px var(--paper);opacity:.9;transition:transform .15s}
 .axis .bar.is-hackathon.hl{transform:scale(1.3);opacity:1}
 .legend .legend-hackathon::before{background:var(--gold);border-radius:50%}
-.bar.hl,.bar:focus-visible{opacity:1;width:8px}
+/* highlighted: full colour and twice as thick, growing from its centre; the paper edge keeps it off its neighbours */
+.bar.hl,.bar:focus-visible{opacity:1;width:12px;transform:translateX(-3px);z-index:1;box-shadow:2px 0 0 var(--paper),-2px 0 0 var(--paper)}
 .bar:focus-visible{outline:2px solid var(--c);outline-offset:2px}
 .project-list{list-style:none;margin:0;padding:0}
 .project-list li{position:relative;isolation:isolate;padding:40px 0;scroll-margin-top:28px}
@@ -97,24 +122,48 @@ h1{font:600 15px/1.6 var(--mono);margin:0 0 25px}
 .secondary-links{font-size:11px;color:var(--muted);padding-left:6px}
 .secondary-links a{color:var(--muted)}
 
-.experience-section{margin:0 0 31px}
-.experience-section:last-child{margin-bottom:0}
-.experience-section h2{font:600 13px/1.8 var(--mono);margin:0 0 17px;padding-bottom:7px}
-.experience-list,.service-list{list-style:none;margin:0;padding:0}
+.experience-list{list-style:none;margin:0;padding:0}
 .experience-list li{display:grid;grid-template-columns:160px 1fr;gap:18px;margin-bottom:19px}
 .experience-list li:last-child{margin-bottom:0}
-.experience-list strong{font-weight:500}
-.experience-list p{color:var(--muted);font-size:11px;margin:1px 0 0}
 .experience-date{color:var(--muted);font-size:11px}
-.service-list li{margin-bottom:12px;color:#70786f;font-size:12px;padding-left:16px;text-indent:-16px}
-.service-list li::before{content:"—";display:inline-block;width:16px;text-indent:0;color:var(--muted)}
-.service-list li:last-child{margin-bottom:0}
 
 footer{display:flex;flex-wrap:wrap;align-items:center;gap:17px;margin-top:55px;font-size:11px;color:var(--muted)}
 footer a{color:var(--muted);text-decoration-color:#c6ccc2}
 .skip-link{position:fixed;top:6px;left:10px;padding:8px;background:var(--paper);transform:translateY(-150%)}
 .skip-link:focus{transform:none}
 
-@media(max-width:900px){.timeline-year{grid-template-columns:34px minmax(0,1fr);column-gap:16px}.year-rail{min-height:192px}.axis{right:20px}.tick{font-size:0}.tick::after{right:-5px;width:4px}.tick.quarter::after{right:-5px;width:4px}.year-rail h2{top:20px;font-size:11px;writing-mode:vertical-rl;transform:rotate(180deg);margin-top:8px}.bar{left:calc(100% + 3px + var(--lane) * 6px);width:4px}.bar.hl{width:5px}.legend{margin-bottom:28px}}
+@media(max-width:900px){.timeline-year{grid-template-columns:34px minmax(0,1fr);column-gap:16px}.year-rail{min-height:192px}.empty .year-rail{min-height:96px}.axis{right:20px}.tick{font-size:0}.tick::after{right:-5px;width:4px}.tick.quarter::after{right:-5px;width:4px}.year-rail h2{top:20px;font-size:11px;writing-mode:vertical-rl;transform:rotate(180deg);margin-top:8px}.bar{left:calc(100% + 3px + var(--lane) * 6px);width:4px}.bar.hl,.bar:focus-visible{width:8px;transform:translateX(-2px)}.legend{margin-bottom:28px}}
 @media(max-width:700px){.page{margin:42px auto;padding:0 27px}main{margin-top:41px}.bio p{margin-right:125px}.portrait{width:93px;height:106px}.bio p:last-child{margin-right:0;clear:both}footer{margin-top:44px}}
-@media(max-width:460px){.project-title{font-size:13px}body{font-size:12px;line-height:1.95}.page{margin:33px auto;padding:0 23px}.wordmark{font-size:17px}nav{gap:11px;column-gap:9px;font-size:11px}main{margin-top:37px}.portrait{width:80px;height:92px;margin-left:19px}.bio p{margin-right:0}.bio p:first-of-type{margin-right:101px;min-height:97px}.bio p:nth-of-type(2){clear:both}.bio p:last-child{margin-top:17px}.email{font-size:11px}footer{gap:14px;font-size:10px}.experience-list li{grid-template-columns:1fr;gap:1px}.experience-list p{font-size:10px}.experience-section h2{font-size:12px}.project-list p{font-size:11px}}
+@media(max-width:460px){.project-title{font-size:13px}body{font-size:12px;line-height:1.95}.page{margin:33px auto;padding:0 23px}.wordmark{font-size:17px}nav{gap:11px;column-gap:7px;font-size:11px}main{margin-top:37px}.portrait{width:80px;height:92px;margin-left:19px}.bio p{margin-right:0}.bio p:first-of-type{margin-right:101px;min-height:97px}.bio p:nth-of-type(2){clear:both}.bio p:last-child{margin-top:17px}.email{font-size:11px}footer{gap:14px;font-size:10px}.experience-list li{grid-template-columns:1fr;gap:1px}.project-list p{font-size:11px}}
+
+/* Education and Experience: the same timeline mirrored, rail on the right while the text still reads from the left margin (narrow screens keep the rail on the left) */
+.entry-date{display:block;font-size:11px;color:var(--muted)}
+@media(min-width:901px){
+[data-panel="experience"] .timeline-year{grid-template-columns:minmax(0,1fr) 150px;column-gap:0}
+[data-panel="experience"] .year-rail{grid-area:1/2;min-height:180px}
+[data-panel="experience"] .empty .year-rail{min-height:60px}
+[data-panel="experience"] .project-list{grid-area:1/1;padding-bottom:0}
+/* date | text; the rule above each entry runs up to the rail */
+[data-panel="experience"] .project-list li{display:grid;grid-template-columns:160px minmax(0,1fr);gap:18px;padding:22px 0;border-top:1px solid var(--rule)}
+[data-panel="experience"] .timeline-year:first-child li:first-child{padding-top:4px;border-top:0}
+[data-panel="experience"] .project-list li::before{inset:8px 0 8px -18px}
+[data-panel="experience"] .project-list p{max-width:640px}
+[data-panel="experience"] .entry-date{line-height:22.5px}
+[data-panel="experience"] .axis{inset:0 0 0 60px;border-right:0;border-left:1px solid var(--rule)}
+[data-panel="experience"] .axis::before{right:auto;left:-5px}
+[data-panel="experience"] .year-rail h2{margin-left:auto}
+[data-panel="experience"] .tick{right:auto;left:8px}
+[data-panel="experience"] .tick::after{right:auto;left:-12px}
+[data-panel="experience"] .bar{left:auto;right:calc(100% + 6px + var(--lane) * 10px)}
+[data-panel="experience"] .bar.hl,[data-panel="experience"] .bar:focus-visible{transform:translateX(3px)}
+}
+/* switching: the rail travels across the page while the text fades in */
+@media(min-width:901px) and (prefers-reduced-motion:no-preference){
+#projects{--travel:calc(min(1240px,100vw - 48px) - 150px)}
+[data-panel="experience"]{--travel-from:calc(-1 * var(--travel))}
+[data-panel="projects"]{--travel-from:var(--travel)}
+.slide .year-rail{animation:travel .7s cubic-bezier(.65,0,.35,1)}
+.slide .project-list,.slide .legend{animation:appear .45s .35s ease-out backwards}
+}
+@keyframes travel{from{transform:translateX(var(--travel-from))}}
+@keyframes appear{from{opacity:0}}
