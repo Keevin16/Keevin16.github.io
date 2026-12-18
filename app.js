@@ -70,7 +70,9 @@
   const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   function assignLanes(entries) {
     const lanes = [];  // earliest month used on each lane
-    for (const p of [...entries].sort((a,b) => b.to-a.to)) {
+    // education goes first, so degrees share the lane next to the axis
+    const degree = p => p.item.area === 'education';
+    for (const p of [...entries].sort((a,b) => degree(b)-degree(a) || b.to-a.to)) {
       p.lane = lanes.findIndex(earliest => earliest > p.to);
       if (p.lane < 0) p.lane = lanes.length;
       lanes[p.lane] = p.from;

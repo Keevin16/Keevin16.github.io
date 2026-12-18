@@ -89,6 +89,8 @@ assert.strictEqual(new Set(ids).size, ids.length, 'ids unique across both timeli
 assert.match(career, /<a href="https:\/\/necst\.it\/"[^>]*>NECSTLab<\/a>/, 'NECSTLab links out');
 assert.match(career, /<a href="https:\/\/gdg\.community\.dev\/[^"]*"[^>]*>Google Developer Group PoliMi<\/a>/, 'GDG links out');
 assert.match(career, /<strong>High School Diploma — Applied Sciences<\/strong>/, 'high school, not a link');
+const eduLanes = [...career.matchAll(/class="bar area-education[^>]*--lane:(\d+)/g)].map(m => m[1]);
+assert.ok(eduLanes.length && eduLanes.every(l => l === '0'), 'all degrees on the lane next to the axis');
 assert.ok(!/over three years/.test(career), 'GDG wording');
 assert.ok(!nodes['#experience'] && !/#experience|id="experience"/.test(require('fs').readFileSync('index.html','utf8')), 'Experience page removed');
 assert.match(nodes['#skills'].innerHTML, /Italian \(native\)/, 'spoken languages under skills');
